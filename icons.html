@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>icons</title>
+<body style="font-family:sans-serif;padding:20px;background:#1B1640;color:#fff">
+<h3>اضغط كل رابط لتحميل الأيقونة</h3>
+<p id="o">جارٍ التحضير...</p>
+<script>
+const img=new Image();
+img.onload=()=>{
+  const o=document.getElementById('o');o.textContent='';
+  [192,512].forEach(s=>{
+    const c=document.createElement('canvas');c.width=c.height=s;
+    c.getContext('2d').drawImage(img,0,0,s,s);
+    c.toBlob(b=>{
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(b);a.download='icon-'+s+'.png';
+      a.textContent='تحميل icon-'+s+'.png';
+      a.style.cssText='display:block;margin:14px 0;color:#FFC857;font-size:20px';
+      o.appendChild(a);
+    });
+  });
+};
+img.onerror=()=>{document.getElementById('o').textContent='ما لقيت icon.svg'};
+img.src='icon.svg';
+</script>
