@@ -1,0 +1,13 @@
+
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pearlsnake.app",
+      "sha256_cert_fingerprints": [
+        "02:C9:C5:48:03:DC:38:AC:72:8C:09:69:D1:E2:12:68:8E:F7:5D:88:83:67:A6:88:BC:AC:10:E8:CB:5D:DE:45"
+      ]
+    }
+  }
+]
